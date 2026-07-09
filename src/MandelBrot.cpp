@@ -3,12 +3,11 @@
 #include <algorithm>
 #include <cmath>
 #include <complex>
-#include <memory>
 
 
 MandelBrot::MandelBrot(int _width, int _height) :
   width(_width), height(_height),
-  itermax (50),
+  itermax (100),
   REAL_MAX(2.0), REAL_MIN(-2.0),
   IMAGINARY_MAX(1.5), IMAGINARY_MIN(-1.5),
   smoothiter(width * height, 0.0),

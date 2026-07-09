@@ -83,6 +83,13 @@ bool Window::LoadTexture (std::vector<uint32_t>& img) {
   return true;
 }
 
+void Window::Draw (std::vector<uint32_t>& img) {
+
+  SDL_UpdateTexture (texture, nullptr, img.data(), W_win * sizeof(uint32_t));
+  SDL_RenderTexture (renderer, texture, nullptr, nullptr);
+  SDL_RenderPresent(renderer);
+}
+
 bool Window::GetWindowState () const {
 
   return this->IsRunning;

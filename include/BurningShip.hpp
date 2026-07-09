@@ -1,6 +1,8 @@
 #pragma once
 
+#include "Colors.hpp"
 #include <cstdint>
+#include <memory>
 #include <vector>
 
 class BurningShip {
@@ -16,6 +18,8 @@ class BurningShip {
     double REAL_MIN;
     double IMAGINARY_MAX;
     double IMAGINARY_MIN;
+    std::vector<double> smoothiter;
+    std::unique_ptr<Colors::Palette> palette;
 
 
   public:
@@ -26,6 +30,9 @@ class BurningShip {
     ~BurningShip ();
 
     void CreateBurningShip ();
+
+    void ZoomIn (int MouseX, int MouseY);
+    void ZoomOut ();
     
     std::vector<uint32_t>& ReturnImage ();
 

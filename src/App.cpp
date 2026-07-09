@@ -4,7 +4,7 @@
 #include <iostream>
 
 App::App() :
-win(1000, 800), mb(1000,800) {
+win(1920, 1080), bs(1920,1080) {
 
   InitApp();
 
@@ -13,9 +13,9 @@ win(1000, 800), mb(1000,800) {
 void App::InitApp () {
  
   win.DrawBg();
-  mb.CreateMandelBrot();
+  bs.CreateBurningShip();
   std::cerr << "Mandelbrot criado\n";
-  win.LoadTexture(mb.ReturnImage());
+  win.LoadTexture(bs.ReturnImage());
   std::cerr << "Textura carregada\n";
 }
 
@@ -29,8 +29,29 @@ void App::EventRead () {
 
       win.SetWindowState(false);
     }
-    std::cerr << "Mouse pos x: " << event.motion.x 
-    << "\nMouse pos y: " << event.motion.y << "\n";
+
+    if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+
+      if (event.button.button == 1) {
+
+        bs.ZoomIn(event.button.x, event.button.y);
+        bs.CreateBurningShip();
+        win.Draw(bs.ReturnImage());
+
+
+        std::cerr << "Mouse button esq x: " << event.button.x << " "
+          << "Mouse button esq y: " << event.button.y << "\n";
+      }
+
+      else if (event.button.button == 3) {
+
+        bs.ZoomOut();
+        bs.CreateBurningShip();
+        win.Draw(bs.ReturnImage());
+        std::cerr << "Mouse button dir x: " << event.button.x << " "
+          << "Mouse button dir y: " << event.button.y << "\n";
+      }
+    }
   }
 }
 

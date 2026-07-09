@@ -8,8 +8,8 @@ class App {
   private:
 
     Window win;
-    MandelBrot mb;
-    //BurningShip bs;
+    //MandelBrot mb;
+    BurningShip bs;
     SDL_Event event;
 
     void InitApp ();

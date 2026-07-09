@@ -30,7 +30,7 @@ class Window {
 
     bool LoadTexture (std::vector<uint32_t>& img);
 
-    void Draw ();
+    void Draw (std::vector<uint32_t>& img);
 
     void Zoom ();
 
