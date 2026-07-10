@@ -1,6 +1,7 @@
 #include "MandelBrot.hpp"
 #include "BurningShip.hpp"
 #include "Window.hpp"
+#include <memory>
 
 
 class App {
@@ -8,8 +9,8 @@ class App {
   private:
 
     Window win;
-    //MandelBrot mb;
-    BurningShip bs;
+    std::unique_ptr<Fractal> bs;
+    //BurningShip bs;
     SDL_Event event;
 
     void InitApp ();

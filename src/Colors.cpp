@@ -34,12 +34,15 @@ uint32_t Colors::GradientPalette::GetColor (double t) const {
   return PackRGBA(stops.back().r, stops.back().g, stops.back().b);
 }
 
-//
-// Colors::GradientPalette classicblue({
-//     {0.0, 0, 7, 100},
-//     {0.16, 32, 107, 203},
-//     {0.42, 237, 255, 255},
-//     {0.6425, 255, 170, 0},
-//     {0.8575, 0, 2, 0},
-//     {1.0, 0, 7, 100}
-//     });
+Colors::HsvCyclePalette::HsvCyclePalette(double freq) :
+  frequency(freq) {}
+
+uint32_t Colors::HsvCyclePalette::GetColor(double t) const {
+
+  if (t >= 1.0) return PackRGBA(0, 0, 0);
+
+  double hue = std::fmod(t * 360.0 * frequency, 360.0);
+  auto [r,g,b] = HsvToRGB(hue, 1.0, 1.0);
+
+  return PackRGBA(r, g, b);
+}

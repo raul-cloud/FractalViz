@@ -4,8 +4,10 @@
 #include <iostream>
 
 App::App() :
-win(1920, 1080), bs(1920,1080) {
-
+win(1920, 1080) {
+  
+ // mb = std::make_unique<MandelBrot>(1920,1080);
+  bs = std::make_unique<BurningShip>(1920,1080);
   InitApp();
 
 }
@@ -13,9 +15,10 @@ win(1920, 1080), bs(1920,1080) {
 void App::InitApp () {
  
   win.DrawBg();
-  bs.CreateBurningShip();
+  bs->CreateFractal();
+  bs->PaintFractal();
   std::cerr << "Mandelbrot criado\n";
-  win.LoadTexture(bs.ReturnImage());
+  win.LoadTexture(bs->ReturnImage());
   std::cerr << "Textura carregada\n";
 }
 
@@ -34,9 +37,10 @@ void App::EventRead () {
 
       if (event.button.button == 1) {
 
-        bs.ZoomIn(event.button.x, event.button.y);
-        bs.CreateBurningShip();
-        win.Draw(bs.ReturnImage());
+        bs->ZoomIn(event.button.x, event.button.y);
+        bs->CreateFractal();
+        bs->PaintFractal();
+        win.Draw(bs->ReturnImage());
 
 
         std::cerr << "Mouse button esq x: " << event.button.x << " "
@@ -45,9 +49,10 @@ void App::EventRead () {
 
       else if (event.button.button == 3) {
 
-        bs.ZoomOut();
-        bs.CreateBurningShip();
-        win.Draw(bs.ReturnImage());
+        bs->ZoomOut(event.button.x, event.button.y);
+        bs->CreateFractal();
+        bs->PaintFractal();
+        win.Draw(bs->ReturnImage());
         std::cerr << "Mouse button dir x: " << event.button.x << " "
           << "Mouse button dir y: " << event.button.y << "\n";
       }
