@@ -8,4 +8,6 @@ class BurningShip : public Fractal{
     ~BurningShip ();
 
     void CreateFractal () override;
+
+    void CreateFractalPartial (int startrow, int endrow);
 };

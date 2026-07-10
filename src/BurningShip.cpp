@@ -2,6 +2,10 @@
 #include "../include/BurningShip.hpp"
 #include <complex>
 #include <cstdlib>
+#include <chrono>
+#include <iostream>
+#include <vector>
+#include <thread>
 
 constexpr auto i_unit = std::literals::complex_literals::operator""i(1.L);
 
@@ -27,7 +31,27 @@ BurningShip::~BurningShip  () {}
 
 void BurningShip::CreateFractal () {
   
-  for (int y{0}; y < height; ++y) { 
+  std::vector<std::thread> Thread;
+  const int MAXNUMTHREADS = 15;
+
+  int RowsThreads = height / MAXNUMTHREADS;
+
+  for (int i{0}; i < MAXNUMTHREADS; ++i) {
+
+    int startrow = RowsThreads * i;
+    int endrow = (i == MAXNUMTHREADS - 1) ? height : (i + 1) * RowsThreads;
+    Thread.emplace_back(&BurningShip::CreateFractalPartial, this, startrow, endrow);
+  }
+
+  for (auto& i : Thread) {
+
+    if (i.joinable()) i.join();
+  }
+}
+
+void BurningShip::CreateFractalPartial (int startrow, int endrow) {
+
+  for (int y{startrow}; y < endrow; ++y) { 
     for (int x{0}; x < width; ++x) {
       std::complex<double> c(REAL_MIN + (REAL_MAX - REAL_MIN) * x / width, 
                              IMAGINARY_MIN + (IMAGINARY_MAX - IMAGINARY_MIN) * y / height);

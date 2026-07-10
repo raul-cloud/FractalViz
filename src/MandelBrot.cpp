@@ -1,6 +1,7 @@
 #include "../include/MandelBrot.hpp"
 #include <cmath>
 #include <complex>
+#include <thread>
 
 
 MandelBrot::MandelBrot(int width, int height) :
@@ -19,29 +20,57 @@ MandelBrot::MandelBrot(int width, int height) :
 MandelBrot::~MandelBrot () {}
 
 void MandelBrot::CreateFractal () {
-  
-  for (int y{0}; y < height; ++y) {
+
+  const int MAXNUMTHREADS = 15;
+  std::vector<std::thread> Threads;
+
+  int RowsThreads = height / MAXNUMTHREADS;
+
+
+  for (int i{0}; i < MAXNUMTHREADS; ++i) {
+
+    int startrow = i * RowsThreads;
+    int endrow = (i == MAXNUMTHREADS - 1) ? height : (i + 1) * RowsThreads;
+    Threads.emplace_back(&MandelBrot::CreateFractalPartial, this, startrow, endrow);
+
+  }
+
+  for (auto& i : Threads) {
+    
+    if (i.joinable()) i.join();
+  }
+}
+
+void MandelBrot::CreateFractalPartial (int startrow, int endrow) {
+
+
+  for (int y{startrow}; y < endrow; ++y) {
     for (int x{0}; x < width; ++x) {
-      std::complex<double> c(REAL_MIN + (REAL_MAX - REAL_MIN) * x / width,
-                             IMAGINARY_MIN + (IMAGINARY_MAX - IMAGINARY_MIN) * y / height);
+  
+      std::complex<double> c(REAL_MIN + (REAL_MAX - REAL_MIN) * x / width, 
+                              IMAGINARY_MIN + (IMAGINARY_MAX -IMAGINARY_MIN) * y / height);
+
       std::complex<double> z = 0.0;
+
       int iter = 0;
 
       while (std::norm(z) < 256.0 && iter < ITERMAX) {
-        
+
         z = z * z + c;
         iter++;
       }
-      double smooth = static_cast<double>(iter);
-      
-      if (iter < ITERMAX) { 
+
+      double Smooth = static_cast<double>(iter);
+
+      if (Smooth < ITERMAX) {
 
         double logZn = std::log(std::norm(z)) / 2.0;
         double nu = std::log(logZn / std::log(2.0)) / std::log(2.0);
-        smooth = iter + 1 - nu;
+
+        Smooth = iter + 1 - nu;
       }
-      
-      SmoothIter[y * width + x] = smooth; 
+
+      SmoothIter[y * width + x] = Smooth;
     }
   }
 }

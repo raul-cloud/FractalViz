@@ -9,8 +9,7 @@ class App {
   private:
 
     Window win;
-    std::unique_ptr<Fractal> bs;
-    //BurningShip bs;
+    std::unique_ptr<Fractal> fractal;
     SDL_Event event;
 
     void InitApp ();

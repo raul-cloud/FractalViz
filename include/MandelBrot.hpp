@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Fractal.hpp"
 
 class MandelBrot : public Fractal{
@@ -9,4 +8,6 @@ class MandelBrot : public Fractal{
     ~MandelBrot ();
 
     void CreateFractal () override;
+
+    void CreateFractalPartial (int startrow, int endrow);
 };

@@ -31,6 +31,7 @@ class Fractal {
     virtual ~Fractal () = default;
 
     virtual void CreateFractal () = 0;
+
     void PaintFractal ();
 
     void ZoomIn (int MouseX, int MouseY);

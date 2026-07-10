@@ -3,7 +3,7 @@
 
 Fractal::Fractal (int width, int height) :
   width(width), height(height),
-  ITERMAX(100),
+  ITERMAX(500),
   REAL_MAX(2.0), REAL_MIN (-2.0),
   IMAGINARY_MAX (2.5), IMAGINARY_MIN (-2.5),
   SmoothIter (width * height, 0.0),
