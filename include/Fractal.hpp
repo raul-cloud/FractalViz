@@ -36,6 +36,7 @@ class Fractal {
 
     void ZoomIn (int MouseX, int MouseY);
     void ZoomOut (int MouseX, int MouseY);
+    void ResetImage ();
 
     std::vector<uint32_t>& ReturnImage ();
 

@@ -46,3 +46,29 @@ uint32_t Colors::HsvCyclePalette::GetColor(double t) const {
 
   return PackRGBA(r, g, b);
 }
+
+Colors::HslCyclePalette::HslCyclePalette (double freq) :
+  frequency(freq) {}
+
+uint32_t Colors::HslCyclePalette::GetColor (double t) const {
+
+  if (t >= 1.0) return PackRGBA(0, 0, 0);
+
+  double hue = std::fmod(t * 360.0 * frequency, 360.0);
+  auto [r,g,b] = HslToRGB(hue, 0.5, 0.4);
+
+  return PackRGBA(r, g, b);
+}
+
+Colors::HsiCyclePalette::HsiCyclePalette(double freq) :
+  frequency(freq) {}
+
+  uint32_t Colors::HsiCyclePalette::GetColor (double t) const {
+
+    if (t >= 1.0) return PackRGBA(0, 0, 0);
+
+    double hue = std::fmod(t * 360.0 * frequency, 360.0);
+    auto [r, g, b] = HsiToRGB(hue, 1.0, 1.0);
+
+    return PackRGBA(r, g, b);
+  }

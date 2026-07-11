@@ -1,14 +1,15 @@
 
 #include "../include/App.hpp"
 #include <SDL3/SDL_events.h>
+#include <SDL3/SDL_keycode.h>
 #include <iostream>
 
 App::App() :
 win(1920, 1080) {
   
-  fractal = std::make_unique<MandelBrot>(1920,1080);
+  fractal = std::make_unique<Julia>(1920,1080);
   InitApp();
-
+  
 }
 
 void App::InitApp () {
@@ -40,8 +41,6 @@ void App::EventRead () {
         fractal->CreateFractal();
         fractal->PaintFractal();
         win.Draw(fractal->ReturnImage());
-
-
         std::cerr << "Mouse button esq x: " << event.button.x << " "
           << "Mouse button esq y: " << event.button.y << "\n";
       }
@@ -54,6 +53,18 @@ void App::EventRead () {
         win.Draw(fractal->ReturnImage());
         std::cerr << "Mouse button dir x: " << event.button.x << " "
           << "Mouse button dir y: " << event.button.y << "\n";
+      }
+    }
+
+    if (event.type == SDL_EVENT_KEY_DOWN) {
+      
+      if (event.key.key == SDLK_R) {
+
+        fractal->ResetImage();
+        fractal->CreateFractal();
+        fractal->PaintFractal();
+        win.Draw(fractal->ReturnImage());
+
       }
     }
   }

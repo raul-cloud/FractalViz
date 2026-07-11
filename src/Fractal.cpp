@@ -59,6 +59,14 @@ void Fractal::ZoomOut (int MouseX, int MouseY) {
   
 }
 
+void Fractal::ResetImage () {
+
+  REAL_MAX = 2.0;
+  REAL_MIN = -2.0;
+  IMAGINARY_MAX = 2.5;
+  IMAGINARY_MIN = -2.5;
+}
+
 std::vector<uint32_t>& Fractal::ReturnImage () {
 
   return this->imagem;

@@ -1,4 +1,4 @@
-#include "MandelBrot.hpp"
+#include "JuliaSet.hpp"
 #include "BurningShip.hpp"
 #include "Window.hpp"
 #include <memory>

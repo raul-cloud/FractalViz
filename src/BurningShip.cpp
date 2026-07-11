@@ -2,8 +2,6 @@
 #include "../include/BurningShip.hpp"
 #include <complex>
 #include <cstdlib>
-#include <chrono>
-#include <iostream>
 #include <vector>
 #include <thread>
 
@@ -14,7 +12,7 @@ BurningShip::BurningShip (int _width, int _height) :
 
   {
 
-    palette = std::make_unique<Colors::HsvCyclePalette>(3.0);
+    palette = std::make_unique<Colors::HsiCyclePalette>(100.0);
 
     //
     // palette = std::make_unique<Colors::GradientPalette>(std::vector<Colors::ColorStop>{
